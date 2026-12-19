@@ -1,0 +1,36 @@
+# Lets GitHub merge safe Dependabot and Renovate updates by itself. Identical in every dxcufgb repository that gets
+# dependency pull requests. For a bot pull request that only changes dependency files with patch/minor updates in
+# the bot's own commits, the shared action approves the head commit and turns on auto-merge (squash); GitHub then
+# merges it when the required checks pass. Anything else (major updates, other authors' commits, unreadable
+# versions) is left for a person with a notice. How long a release must be out first is Dependabot's `cooldown`
+# and Renovate's `minimumReleaseAge`. Needs the repository settings "Allow auto-merge" (General) and "Allow GitHub
+# Actions to create and approve pull requests" (Actions → General). Details:
+# https://github.com/dxcufgb/foundry-module-ci#dependency-auto-merge
+
+name: Dependency auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  automerge:
+    name: Auto-merge safe dependency updates
+    if: >-
+      (github.event.pull_request.user.login == 'dependabot[bot]' ||
+      github.event.pull_request.user.login == 'renovate[bot]') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: dependency-automerge-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: write # turning on auto-merge
+      pull-requests: write # the approving review
+    steps:
+      - uses: dxcufgb/foundry-module-ci/automerge@6dae44741bb6e971260f4af402c76b276f3cd5b5 # v1.4.0
+        with:
+          github-token: ${{ github.token }}
