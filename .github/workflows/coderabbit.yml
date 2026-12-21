@@ -29,6 +29,6 @@ jobs:
       cancel-in-progress: true
     permissions: {} # the comment is posted with CODERABBIT_TRIGGER_TOKEN, not github.token
     steps:
-      - uses: dxcufgb/foundry-module-ci/coderabbit@41ae9dd67c16b5540248c6c5dc06d6442eb93814 # v1.3.1
+      - uses: dxcufgb/foundry-module-ci/coderabbit@32fe3c6727a951f0e10a20ec72e02f65d0e0b5fa # v1.3.2
         with:
           github-token: ${{ secrets.CODERABBIT_TRIGGER_TOKEN }}
