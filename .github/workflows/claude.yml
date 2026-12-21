@@ -31,6 +31,6 @@ jobs:
       issues: write
       id-token: write
       actions: read
-    uses: dxcufgb/foundry-module-ci/.github/workflows/claude-reusable.yml@41ae9dd67c16b5540248c6c5dc06d6442eb93814 # v1.3.1
+    uses: dxcufgb/foundry-module-ci/.github/workflows/claude-reusable.yml@32fe3c6727a951f0e10a20ec72e02f65d0e0b5fa # v1.3.2
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
