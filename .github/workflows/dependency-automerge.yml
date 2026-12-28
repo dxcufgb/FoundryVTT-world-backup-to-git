@@ -31,6 +31,6 @@ jobs:
       contents: write # turning on auto-merge
       pull-requests: write # the approving review
     steps:
-      - uses: dxcufgb/foundry-module-ci/automerge@6dae44741bb6e971260f4af402c76b276f3cd5b5 # v1.4.0
+      - uses: dxcufgb/foundry-module-ci/automerge@25833ed0852bc934657e171241d6da39ba0f29ff # v1.4.1
         with:
           github-token: ${{ github.token }}
